@@ -137,6 +137,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 
 figure { margin: 2rem 0; }
 figure img { display: block; width: 100%; height: auto; }
+figure audio { display: block; width: 100%; }
 figure.narrow img { max-width: 24rem; }
 figcaption { font-size: 0.9rem; color: var(--quiet); margin-top: 0.5rem; max-width: var(--measure); }
 figcaption .plate { margin-right: 0.4rem; }
