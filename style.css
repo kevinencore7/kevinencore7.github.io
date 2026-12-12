@@ -107,6 +107,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 /* Tables: the reason for the whole design */
 
 .table-wrap { overflow-x: auto; margin: 1.4rem 0 1.6rem; }
+pre { overflow-x: auto; }
 table {
   border-collapse: collapse;
   font-variant-numeric: lining-nums tabular-nums;
