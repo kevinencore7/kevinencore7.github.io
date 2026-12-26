@@ -25,6 +25,7 @@
   .table-wrap td, .table-wrap th { text-align: right; padding: 0.1rem 0.45rem; white-space: nowrap; }
   .table-wrap td:first-child, .table-wrap th:first-child { text-align: left; }
   .src a { overflow-wrap: anywhere; }
+  .verdicts td, .verdicts th { white-space: normal; text-align: left; vertical-align: top; }
   @media (max-width: 30rem) { #curve { height: 16rem; } .table-wrap table { font-size: 0.72rem; } .table-wrap td, .table-wrap th { padding: 0.1rem 0.1rem; } }
 </style>
 </head>
@@ -88,6 +89,102 @@
     <p>The re-check caught a mistake, but it was mine on the second route, not the first. I wrote the K1 and O1 phase constants from memory with the wrong signs and got both exactly half a turn out. Worked out from the Moon's declination instead of recalled, they come out as Schureman has them. <span class="m m-c">computed</span></p>
   </section>
 
+<!-- results:begin -->
+  <h2 id="fitted">The constants worked out from the water</h2>
+  <p class="key">Added 26 Dec 2026.</p>
+  <p>Everything above takes NOAA's constants as given. Afterwards I tried to get them back myself: from NOAA's hourly water levels at The Battery and the same astronomy as this page's script, one least-squares fit per calendar year of all 37 constituents and the mean level, then the five years 2018–2022 averaged as vectors (amplitude and phase together). Before any fit I wrote down what would count as success, partial success or failure, and those lines were not edited afterwards. Here is how it came out against them, as written. <span class="m m-c">computed</span></p>
+
+  <div class="table-wrap verdicts">
+    <table aria-label="Each step of the fit against the criteria written before it">
+      <thead><tr><th>step</th><th>criterion, as written</th><th>result</th><th>verdict</th></tr></thead>
+      <tbody>
+        <tr><td>1. synthetic year, no noise</td><td>every amplitude within 0.01 mm, phase within 0.01°</td><td>worst 2 × 10<sup>−11</sup> mm, 5 × 10<sup>−10</sup>°</td><td>pass</td></tr>
+        <tr><td>1. synthetic year, red noise</td><td>a check, not pass or fail</td><td>M2 1.62 mm rms, like the real years' 1.6 mm</td><td>not judged</td></tr>
+        <tr><td>3. M2, 5-year average</td><td>within 1 mm and 0.3°</td><td>+0.09 mm, +0.046°</td><td>pass</td></tr>
+        <tr><td>3. the 20 of 10 mm or more</td><td>within 2 mm and 2°</td><td>worst 0.5 mm, 0.45°</td><td>pass</td></tr>
+        <tr><td>3. those under 10 mm</td><td>within 2 mm</td><td>worst 0.7 mm, leaving out MM, MSF, MF</td><td>pass, with that exclusion</td></tr>
+        <tr><td>3. failure line</td><td>M2 S2 N2 K1 O1 over 3 mm or 1°</td><td>not crossed</td><td>success overall</td></tr>
+        <tr><td>4. predicting 2024, 2025</td><td>mine and NOAA's within 5 mm rms</td><td>1.56 / 1.55 mm or 9.16 / 9.22 mm</td><td>not cleanly met</td></tr>
+        <tr><td>4. against the water</td><td>residuals differ by under 2 mm</td><td>0.01–0.76 mm</td><td>pass, a weak test</td></tr>
+        <tr><td>5. SA and SSA, 16 years</td><td>none was set</td><td>SA amplitude close, phase 5.2–9.9° early</td><td>unresolved</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="key">Step 2 was a first look at one year, 2021, with no verdict of its own. <span class="m m-c">computed</span></p>
+
+  <h3>Steps 1 to 3: the five-year average</h3>
+  <p>On a year made up from NOAA's constants with no noise, the fit returns them to floating-point precision. With realistic weather noise added, the scatter of one year's M2 (1.62 mm) is about what the real years show (1.6 mm), but the textbook least-squares error bars are wrong in both directions: the real scatter is from 0.2 to 10.5 times the textbook figure, which is too large for the twice-daily and faster tides and much too small for the slow ones. So the scatter quoted here is always the spread of the real years, not a formula. <span class="m m-c">computed</span></p>
+  <p>For the real years, M2 comes back +0.09 mm and +0.046° from NOAA's 671 mm. Every constituent of 10 mm or more is within 0.5 mm and 0.45°, and every smaller one within 0.7 mm, with three exceptions. NOAA lists MM, MSF and MF, slow tides of a fortnight and a month, as zero; my fits give them 0.7, 6.5 and 7.7 mm. That NOAA sets them to zero by policy, rather than finding nothing there, is my reading of its listing. The plan said, before any fit, that those three would be reported but not judged, so the verdict as written is success. <span class="m m-c">computed</span> <span class="m m-i">my reading</span></p>
+  <p>What that shows is narrow. It is NOAA's procedure, reimplemented, run on NOAA's own data, and agreement near NOAA's rounding is what a correct copy of the method should give. It confirms the conventions and the averaging; it says nothing about whether the constants are true of the sea. <span class="m m-i">my reading</span></p>
+
+  <div class="table-wrap">
+    <p class="key">Five-year vector average, 2018–2022, against NOAA's published set. Amplitudes in mm, phases in degrees (Greenwich lag); "–" where NOAA's amplitude is zero. Rounded as printed by the fitting program. SA and SSA here are the five-year values, which the criteria leave out; step 5 compares them over 16 years.</p>
+    <table aria-label="My five-year average of each constituent against NOAA's">
+      <thead><tr><th></th><th>NOAA<br>mm</th><th>mine<br>mm</th><th>diff<br>mm</th><th>NOAA<br>°</th><th>mine<br>°</th><th>diff<br>°</th></tr></thead>
+      <tbody>
+          <tr><td>M2</td><td>671.0</td><td>671.1</td><td>+0.1</td><td>18.2</td><td>18.2</td><td>+0.05</td></tr>
+          <tr><td>S2</td><td>128.0</td><td>128.3</td><td>+0.3</td><td>42.9</td><td>42.9</td><td>−0.00</td></tr>
+          <tr><td>N2</td><td>156.0</td><td>155.7</td><td>−0.3</td><td>0.5</td><td>0.6</td><td>+0.07</td></tr>
+          <tr><td>K1</td><td>103.0</td><td>102.6</td><td>−0.4</td><td>178.5</td><td>178.5</td><td>+0.01</td></tr>
+          <tr><td>M4</td><td>24.0</td><td>24.1</td><td>+0.1</td><td>264.1</td><td>264.3</td><td>+0.16</td></tr>
+          <tr><td>O1</td><td>51.0</td><td>51.2</td><td>+0.2</td><td>176.3</td><td>176.3</td><td>−0.01</td></tr>
+          <tr><td>M6</td><td>23.0</td><td>22.9</td><td>−0.1</td><td>150.4</td><td>150.3</td><td>−0.10</td></tr>
+          <tr><td>MK3</td><td>8.0</td><td>8.6</td><td>+0.6</td><td>69.5</td><td>69.8</td><td>+0.30</td></tr>
+          <tr><td>S4</td><td>11.0</td><td>11.4</td><td>+0.4</td><td>20.8</td><td>20.4</td><td>−0.43</td></tr>
+          <tr><td>MN4</td><td>11.0</td><td>11.2</td><td>+0.2</td><td>265.9</td><td>266.4</td><td>+0.45</td></tr>
+          <tr><td>NU2</td><td>26.0</td><td>26.5</td><td>+0.5</td><td>359.7</td><td>359.5</td><td>−0.15</td></tr>
+          <tr><td>S6</td><td>1.0</td><td>1.1</td><td>+0.1</td><td>272.0</td><td>276.0</td><td>+4.03</td></tr>
+          <tr><td>MU2</td><td>23.0</td><td>22.9</td><td>−0.1</td><td>10.0</td><td>10.0</td><td>−0.04</td></tr>
+          <tr><td>2N2</td><td>22.0</td><td>21.6</td><td>−0.4</td><td>347.7</td><td>347.7</td><td>+0.03</td></tr>
+          <tr><td>OO1</td><td>3.0</td><td>3.2</td><td>+0.2</td><td>209.5</td><td>206.1</td><td>−3.44</td></tr>
+          <tr><td>LAM2</td><td>8.0</td><td>7.4</td><td>−0.6</td><td>10.5</td><td>10.7</td><td>+0.18</td></tr>
+          <tr><td>S1</td><td>13.0</td><td>13.1</td><td>+0.1</td><td>132.1</td><td>131.7</td><td>−0.42</td></tr>
+          <tr><td>M1</td><td>4.0</td><td>4.2</td><td>+0.2</td><td>247.4</td><td>245.3</td><td>−2.08</td></tr>
+          <tr><td>J1</td><td>4.0</td><td>4.4</td><td>+0.4</td><td>196.6</td><td>197.3</td><td>+0.75</td></tr>
+          <tr><td>MM</td><td>0.0</td><td>0.7</td><td>+0.7</td><td>–</td><td>245.6</td><td>–</td></tr>
+          <tr><td>SSA</td><td>32.0</td><td>31.3</td><td>−0.7</td><td>55.3</td><td>55.3</td><td>+0.03</td></tr>
+          <tr><td>SA</td><td>94.0</td><td>94.0</td><td>+0.0</td><td>144.6</td><td>144.7</td><td>+0.06</td></tr>
+          <tr><td>MSF</td><td>0.0</td><td>6.5</td><td>+6.5</td><td>–</td><td>153.9</td><td>–</td></tr>
+          <tr><td>MF</td><td>0.0</td><td>7.7</td><td>+7.7</td><td>–</td><td>280.7</td><td>–</td></tr>
+          <tr><td>RHO</td><td>2.0</td><td>1.8</td><td>−0.2</td><td>143.9</td><td>143.9</td><td>+0.00</td></tr>
+          <tr><td>Q1</td><td>11.0</td><td>11.4</td><td>+0.4</td><td>196.6</td><td>196.5</td><td>−0.12</td></tr>
+          <tr><td>T2</td><td>12.0</td><td>12.3</td><td>+0.3</td><td>32.4</td><td>32.7</td><td>+0.28</td></tr>
+          <tr><td>R2</td><td>2.0</td><td>1.4</td><td>−0.6</td><td>299.9</td><td>297.5</td><td>−2.41</td></tr>
+          <tr><td>2Q1</td><td>4.0</td><td>3.8</td><td>−0.2</td><td>234.6</td><td>235.3</td><td>+0.71</td></tr>
+          <tr><td>P1</td><td>33.0</td><td>33.5</td><td>+0.5</td><td>178.8</td><td>178.8</td><td>−0.03</td></tr>
+          <tr><td>2SM2</td><td>2.0</td><td>1.7</td><td>−0.3</td><td>357.9</td><td>355.4</td><td>−2.45</td></tr>
+          <tr><td>M3</td><td>10.0</td><td>9.9</td><td>−0.1</td><td>66.1</td><td>66.0</td><td>−0.08</td></tr>
+          <tr><td>L2</td><td>23.0</td><td>22.7</td><td>−0.3</td><td>21.0</td><td>20.8</td><td>−0.19</td></tr>
+          <tr><td>2MK3</td><td>6.0</td><td>6.5</td><td>+0.5</td><td>44.7</td><td>44.7</td><td>−0.03</td></tr>
+          <tr><td>K2</td><td>36.0</td><td>36.4</td><td>+0.4</td><td>44.5</td><td>44.4</td><td>−0.14</td></tr>
+          <tr><td>M8</td><td>2.0</td><td>2.7</td><td>+0.7</td><td>332.2</td><td>334.1</td><td>+1.94</td></tr>
+          <tr><td>MS4</td><td>15.0</td><td>14.7</td><td>−0.3</td><td>258.9</td><td>258.6</td><td>−0.25</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Step 4: predicting years the fit never saw</h3>
+  <p>The plan said to predict 2024 and 2025 from my constants and from NOAA's, "same 37", with NOAA's SA and SSA in both, and to call it success if the two predictions agree within 5 mm rms. That text can be read two ways, and I wrote down both before running it. Setting MM, MSF and MF to zero, as NOAA does, the predictions differ by 1.56 and 1.55 mm rms. Keeping all 37 as fitted, the literal reading and, read cold, I think slightly the more natural one, they differ by 9.16 and 9.22 mm, almost all of it from MF (11.1 mm at its peak) and MSF (6.3 mm). So the 5 mm criterion is not cleanly met: met under one reading, missed under the other. <span class="m m-c">computed</span></p>
+  <p>The miss is a disagreement about what goes into a prediction, not an error in the fit: kept in, those terms make the prediction slightly closer to the real water than NOAA's in both years, by 0.083 and 0.763 mm rms. Whether MSF and MF are tide or weather that happens to recur, two years can't say. <span class="m m-c">computed</span> <span class="m m-i">my reading</span> The second criterion, residuals against the water within 2 mm of each other, could hardly have failed: on residuals of 180–185 mm rms, a few millimetres of difference in the prediction moves the rms by hundredths of a millimetre. I said so beforehand, and it was a badly designed test. <span class="m m-i">my reading</span></p>
+
+  <h3>Step 5: the seasonal tide, unresolved</h3>
+  <p>SA (a year) and SSA (half a year) are in any one year mostly weather, not astronomy, <span class="m m-i">my reading</span> and NOAA takes them from a 16-year average without saying which years. For 2002–2017, one year's SA varies from 33 to 137 mm, with a spread of 26.7 mm and 17.5° between years. The 16-year average is +3.5 mm and −7.3° from NOAA's 94 mm and 144.6°, and SSA +6.1 mm and +4.8° from NOAA's 32 mm and 55.3°. I had expected a match to NOAA's rounding, and didn't get one. <span class="m m-c">computed</span></p>
+  <p>What was tested, and what it did:</p>
+  <ul>
+    <li>Which 16 years: among all 20,349 choices of 16 years from 2002–2022, 1 brings SA within 1 mm and 1° of NOAA and 29 bring SSA, but none brings both. Each of the 6 runs of 16 consecutive years leaves SA 5.8–9.6° early. <span class="m m-c">computed</span></li>
+    <li>One long fit of each window instead of yearly fits averaged: SA's amplitude comes within 1.2 mm of NOAA's in every window, but its phase stays 6.1–9.9° early. SSA's amplitude is 1.9–7.4 mm high. <span class="m m-c">computed</span></li>
+    <li>A trend in sea level, inside each yearly fit or across the long one: it does not close the gap. (The trend fitted, 4.4 to 5.4 mm a year, is a sensible sea-level rise, which is a sanity check rather than a result.) <span class="m m-c">computed</span></li>
+    <li>Leaving out 2004, which has 2,904 hours missing: in the long fits the phase gets worse, 9.0–9.9° early. <span class="m m-c">computed</span></li>
+  </ul>
+  <p>Not tested: whether NOAA analysed 6-minute rather than hourly data, or data since re-verified, and whether it applies a processing step to SA that I don't know about. So the SA phase is unresolved: 5.2–9.9° early in every window and by every method I tried, short of hand-picking scattered years, with its cause unknown. <span class="m m-i">my reading</span></p>
+
+  <h3>What else went wrong</h3>
+  <ul>
+    <li>In the first one-year fit, of 2021, L2 was the one outlier, −30.28° off; in the other four years it was off by up to 21.4°. I guessed that a shallow-water tide at the same speed with different 18.6-year behaviour was mixed in. That model fitted the five years better, but only after I had looked, and it predicted 2024 and 2025 slightly worse (residuals 0.216 and 0.258 mm rms larger). I have dropped it. L2's year-to-year scatter, 6.6 mm and 23.0°, is still unexplained. <span class="m m-c">computed</span></li>
+    <li>Several of my own expectations were wrong, each written down before the run: the error bars (above), the size of the step 4 miss, and the seasonal match. The plan's one debugging step was never needed, and none of its reasons to stop the comparison came up. <span class="m m-c">computed</span></li>
+  </ul>
+<!-- results:end -->
+
   <h2>How the page works</h2>
   <ul>
     <li>The script is a line-for-line port of the Python program I wrote first (not published here). Every 7 hours 13 minutes through 2026 and 2027 the two agree to within 2 × 10⁻¹² m. <span class="m m-c">computed</span></li>
@@ -98,6 +195,7 @@
   <h2>Sources</h2>
   <ul class="src">
     <li>NOAA CO-OPS, station 8518750, The Battery, NY: harmonic constituents, datums, and predicted high and low tides on mean sea level in GMT, from the CO-OPS data API, <a href="https://api.tidesandcurrents.noaa.gov/">api.tidesandcurrents.noaa.gov</a>, fetched 17 Dec 2026.</li>
+    <li>NOAA CO-OPS, station 8518750: verified hourly heights on mean sea level in GMT, 2002–2022, 2024 and 2025, with their quality flags, from the same API, fetched December 2026, for the fitted constants.</li>
     <li>Paul Schureman, <i>Manual of Harmonic Analysis and Prediction of Tides</i>, US Coast and Geodetic Survey Special Publication 98 (1958 printing): Table 1 (astronomical arguments), Table 2 (V and u) and the node-factor equations.</li>
     <li>Jean Meeus, <i>Astronomical Algorithms</i>, 2nd ed. (1998), eq. 12.4 and chapter 47, for the re-check.</li>
     <li>International Hydrographic Organization, Tide, Water Level and Current Working Group, "Tidal Constituents" list (updated 8 May 2017), <a href="https://iho.int/mtg_docs/com_wg/IHOTC/IHOTC_Misc/TWCWG_Constituent_list.pdf">iho.int/mtg_docs/com_wg/IHOTC/IHOTC_Misc/TWCWG_Constituent_list.pdf</a>, for the re-check's f and u.</li>
